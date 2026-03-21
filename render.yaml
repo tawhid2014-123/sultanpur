@@ -1,0 +1,44 @@
+# render.yaml — Render.com deployment config (free tier)
+# Place this in your backend/ folder root
+
+services:
+  - type: web
+    name: sultanpur-api
+    runtime: python
+    region: singapore   # closest to Bangladesh
+    plan: free
+
+    buildCommand: |
+      pip install -r requirements.txt
+      python manage.py collectstatic --no-input
+      python manage.py migrate
+
+    startCommand: >
+      gunicorn sultanpur_api.wsgi:application
+      --bind 0.0.0.0:$PORT
+      --workers 2
+      --timeout 60
+      --log-level info
+
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true          # Render auto-generates a secure key
+      - key: DEBUG
+        value: "False"
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sultanpur-db
+          property: connectionString
+      - key: ALLOWED_HOSTS
+        value: "sultanpur-api.onrender.com"
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://sultanpur-school.vercel.app"
+
+  # Optional: uncomment to use Render's own PostgreSQL (instead of Neon)
+  # databases:
+  #   - name: sultanpur-db
+  #     databaseName: sultanpur
+  #     user: sultanpur_user
+  #     plan: free

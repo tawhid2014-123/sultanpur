@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Custom Properties ─────────────────────────────────────────── */
+:root {
+  --accent-primary: #10b981;      /* emerald-500 */
+  --accent-glow: #059669;         /* emerald-600 */
+  --accent-secondary: #0ea5e9;    /* sky-500 */
+  --surface-glass: rgba(15, 23, 42, 0.6);
+  --border-glass: rgba(148, 163, 184, 0.12);
+  --bg-deep: #060B18;
+  --bg-card: #0d1424;
+  --text-muted: #94a3b8;
+  --gradient-hero: linear-gradient(135deg, #060B18 0%, #0d1a35 50%, #060B18 100%);
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: #f1f5f9;
+  font-family: var(--font-hind), 'Noto Sans Bengali', sans-serif;
+  overflow-x: hidden;
+}
+
+body.en {
+  font-family: var(--font-inter), sans-serif;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0d1424; }
+::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-glow); }
+
+/* ─── Glassmorphism Utility Classes ─────────────────────────────── */
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl border;
+    background: var(--surface-glass);
+    border-color: var(--border-glass);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+
+  .glass-nav {
+    background: rgba(6, 11, 24, 0.75);
+    border-bottom: 1px solid var(--border-glass);
+    backdrop-filter: blur(20px) saturate(200%);
+    -webkit-backdrop-filter: blur(20px) saturate(200%);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3),
+                0 0 20px rgba(16, 185, 129, 0.1);
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-glow));
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+  }
+
+  .btn-ghost {
+    @apply px-6 py-3 rounded-xl font-semibold text-sm border transition-all duration-300;
+    border-color: var(--border-glass);
+    color: var(--text-muted);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold mb-2;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold tracking-widest uppercase mb-3;
+    color: var(--accent-primary);
+  }
+}
+
+/* ─── Animated Gradient Background ──────────────────────────────── */
+.hero-gradient {
+  background: var(--gradient-hero);
+  position: relative;
+}
+
+.hero-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16,185,129,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 40% at 80% 50%, rgba(14,165,233,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Grid pattern overlay */
+.grid-pattern {
+  background-image: linear-gradient(rgba(148,163,184,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(148,163,184,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ─── Notice Card Hover ──────────────────────────────────────────── */
+.notice-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.notice-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.15);
+}
+
+/* ─── Skeleton Loading ───────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #0d1424 25%, #162032 50%, #0d1424 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ─── Page Transition ────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* ─── Responsive Typography ──────────────────────────────────────── */
+@media (max-width: 640px) {
+  .section-title { font-size: 1.75rem; }
+}

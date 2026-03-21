@@ -1,0 +1,37 @@
+{
+  "name": "sultanpur-high-school",
+  "version": "1.0.0",
+  "description": "Official Digital Platform — Sultanpur High School, Rajbari, Bangladesh",
+  "private": true,
+  "scripts": {
+    "dev":   "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint":  "next lint"
+  },
+  "dependencies": {
+    "next":              "14.2.3",
+    "react":             "^18.3.0",
+    "react-dom":         "^18.3.0",
+    "@tanstack/react-query": "^5.28.0",
+    "axios":             "^1.6.8",
+    "chart.js":          "^4.4.2",
+    "react-chartjs-2":   "^5.2.0",
+    "framer-motion":     "^11.0.20",
+    "yet-another-react-lightbox": "^3.17.3",
+    "react-pdf":         "^7.7.1",
+    "clsx":              "^2.1.0"
+  },
+  "devDependencies": {
+    "typescript":           "^5.4.2",
+    "@types/node":          "^20.11.30",
+    "@types/react":         "^18.2.70",
+    "@types/react-dom":     "^18.2.22",
+    "tailwindcss":          "^3.4.1",
+    "autoprefixer":         "^10.4.19",
+    "postcss":              "^8.4.38",
+    "@tailwindcss/line-clamp": "^0.4.4",
+    "eslint":               "^8.57.0",
+    "eslint-config-next":   "14.2.3"
+  }
+}
